@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+// 获取精选项目（前3个）
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects.slice(0, 3);
+---
+
+<Layout title="智研社 - 项目展示平台">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">
+          智研社
+          <span class="block text-2xl md:text-3xl font-normal mt-2 text-blue-100">
+            人工智能研究与实践社团
+          </span>
+        </h1>
+        <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
+          展示学生人工智能实践项目、参赛作品和创新成果，培养下一代AI技术人才
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/projects" class="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+            浏览项目
+          </a>
+          <a href="/submit" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary-600 transition-colors">
+            提交项目
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">关于智研社</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          智研社是一个专注于人工智能技术研究与实践的学生社团，致力于为同学们提供AI学习交流平台，
+          鼓励创新实践，培养具备前沿技术视野的复合型人才。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">技术创新</h3>
+          <p class="text-gray-600">探索前沿AI技术，鼓励原创性研究和创新实践</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">团队协作</h3>
+          <p class="text-gray-600">组建跨学科团队，培养协作能力和项目管理经验</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">实践应用</h3>
+          <p class="text-gray-600">将理论知识转化为实际应用，解决现实问题</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">精选项目</h2>
+        <p class="text-lg text-gray-600">展示我们最新的优秀项目成果</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {featuredProjects.map((project) => (
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <img 
+              src={project.data.cover || '/images/placeholder.jpg'} 
+              alt={project.data.title}
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                {project.data.tags.slice(0, 3).map((tag) => (
+                  <span class="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">{project.data.title}</h3>
+              <p class="text-gray-600 text-sm mb-3">作者：{project.data.author}</p>
+              <p class="text-gray-700 mb-4 line-clamp-3">{project.data.description}</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">{project.data.date}</span>
+                <a 
+                  href={`/projects/${project.slug}`}
+                  class="text-primary-600 hover:text-primary-700 font-medium text-sm"
+                >
+                  查看详情 →
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="/projects" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+          查看所有项目
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Us Section -->
+  <section class="py-16 bg-primary-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold mb-4">加入我们</h2>
+      <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+        如果你对人工智能充满热情，想要在实践中学习成长，欢迎加入智研社大家庭！
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+          <h3 class="font-semibold mb-2">QQ群</h3>
+          <p class="text-blue-100">123456789</p>
+        </div>
+        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+          <h3 class="font-semibold mb-2">微信群</h3>
+          <p class="text-blue-100">扫码加入</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

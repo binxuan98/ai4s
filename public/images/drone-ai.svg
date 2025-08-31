@@ -1,0 +1,203 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0284c7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="droneGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#374151;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1f2937;stop-opacity:1" />
+    </linearGradient>
+    <filter id="propellerBlur">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 天空背景 -->
+  <rect width="100%" height="100%" fill="url(#skyGradient)"/>
+  
+  <!-- 云朵 -->
+  <g opacity="0.3">
+    <ellipse cx="150" cy="100" rx="40" ry="20" fill="white"/>
+    <ellipse cx="170" cy="95" rx="35" ry="18" fill="white"/>
+    <ellipse cx="130" cy="95" rx="30" ry="15" fill="white"/>
+    
+    <ellipse cx="600" cy="80" rx="50" ry="25" fill="white"/>
+    <ellipse cx="625" cy="75" rx="40" ry="20" fill="white"/>
+    <ellipse cx="575" cy="75" rx="35" ry="18" fill="white"/>
+  </g>
+  
+  <!-- 地面网格 -->
+  <g transform="translate(0, 400)" opacity="0.4">
+    <defs>
+      <pattern id="groundGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+        <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="200" fill="url(#groundGrid)"/>
+  </g>
+  
+  <!-- 主无人机 -->
+  <g transform="translate(400, 250)">
+    <!-- 无人机主体 -->
+    <ellipse cx="0" cy="0" rx="40" ry="15" fill="url(#droneGradient)" stroke="#4b5563" stroke-width="2"/>
+    
+    <!-- 螺旋桨臂 -->
+    <rect x="-60" y="-3" width="120" height="6" rx="3" fill="#374151"/>
+    <rect x="-3" y="-60" width="6" height="120" rx="3" fill="#374151"/>
+    
+    <!-- 螺旋桨 -->
+    <g opacity="0.6" filter="url(#propellerBlur)">
+      <!-- 左上螺旋桨 -->
+      <circle cx="-45" cy="-45" r="15" fill="none" stroke="#e5e7eb" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 -45 -45;360 -45 -45" dur="0.1s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 右上螺旋桨 -->
+      <circle cx="45" cy="-45" r="15" fill="none" stroke="#e5e7eb" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 45 -45;-360 45 -45" dur="0.1s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 左下螺旋桨 -->
+      <circle cx="-45" cy="45" r="15" fill="none" stroke="#e5e7eb" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 -45 45;-360 -45 45" dur="0.1s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 右下螺旋桨 -->
+      <circle cx="45" cy="45" r="15" fill="none" stroke="#e5e7eb" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 45 45;360 45 45" dur="0.1s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    
+    <!-- 摄像头 -->
+    <circle cx="0" cy="-8" r="6" fill="#1f2937" stroke="#374151" stroke-width="1"/>
+    <circle cx="0" cy="-8" r="3" fill="#3b82f6" opacity="0.8">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- LED指示灯 -->
+    <circle cx="15" cy="0" r="2" fill="#10b981">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-15" cy="0" r="2" fill="#ef4444">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 飞行路径 -->
+  <path d="M 100 300 Q 200 200 300 250 T 500 200 T 700 250" 
+        fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-dasharray="10,5" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" values="0;-15" dur="1s" repeatCount="indefinite"/>
+  </path>
+  
+  <!-- 路径点 -->
+  <circle cx="100" cy="300" r="4" fill="#34d399" filter="url(#glow)">
+    <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="300" cy="250" r="4" fill="#fbbf24" filter="url(#glow)">
+    <animate attributeName="r" values="4;6;4" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="500" cy="200" r="4" fill="#f87171" filter="url(#glow)">
+    <animate attributeName="r" values="4;6;4" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="700" cy="250" r="4" fill="#a78bfa" filter="url(#glow)">
+    <animate attributeName="r" values="4;6;4" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- 障碍物检测范围 -->
+  <g transform="translate(400, 250)" opacity="0.3">
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,5">
+      <animate attributeName="r" values="80;100;80" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 传感器数据流 -->
+  <g opacity="0.7">
+    <!-- 激光雷达扫描线 -->
+    <g transform="translate(400, 250)">
+      <line x1="0" y1="0" x2="60" y2="0" stroke="#10b981" stroke-width="2" opacity="0.8">
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="2s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    
+    <!-- 数据点 -->
+    <circle cx="200" cy="180" r="1.5" fill="#34d399">
+      <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="320" r="1.5" fill="#fbbf24">
+      <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="400" r="1.5" fill="#f87171">
+      <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- AI决策显示 -->
+  <g transform="translate(50, 50)">
+    <rect x="0" y="0" width="200" height="100" rx="10" fill="rgba(0,0,0,0.7)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="100" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="bold" fill="#34d399">AI决策系统</text>
+    <text x="20" y="45" font-family="Inter, sans-serif" font-size="12" fill="white">状态: 自主导航</text>
+    <text x="20" y="65" font-family="Inter, sans-serif" font-size="12" fill="white">速度: 5.2 m/s</text>
+    <text x="20" y="85" font-family="Inter, sans-serif" font-size="12" fill="white">高度: 15.8 m</text>
+  </g>
+  
+  <!-- 强化学习网络可视化 -->
+  <g transform="translate(550, 50)">
+    <rect x="0" y="0" width="200" height="100" rx="10" fill="rgba(0,0,0,0.7)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="100" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#3b82f6">强化学习网络</text>
+    
+    <!-- 神经网络节点 -->
+    <g stroke="#3b82f6" stroke-width="1" fill="#3b82f6" opacity="0.8">
+      <!-- 输入层 -->
+      <circle cx="30" cy="35" r="2"/>
+      <circle cx="30" cy="50" r="2"/>
+      <circle cx="30" cy="65" r="2"/>
+      <circle cx="30" cy="80" r="2"/>
+      
+      <!-- 隐藏层 -->
+      <circle cx="70" cy="40" r="2"/>
+      <circle cx="70" cy="55" r="2"/>
+      <circle cx="70" cy="70" r="2"/>
+      
+      <!-- 输出层 -->
+      <circle cx="110" cy="50" r="2"/>
+      <circle cx="110" cy="65" r="2"/>
+      
+      <!-- 连接线 -->
+      <line x1="32" y1="35" x2="68" y2="40" stroke-width="0.5" opacity="0.6"/>
+      <line x1="32" y1="50" x2="68" y2="55" stroke-width="0.5" opacity="0.6"/>
+      <line x1="32" y1="65" x2="68" y2="70" stroke-width="0.5" opacity="0.6"/>
+      <line x1="72" y1="40" x2="108" y2="50" stroke-width="0.5" opacity="0.6"/>
+      <line x1="72" y1="55" x2="108" y2="65" stroke-width="0.5" opacity="0.6"/>
+    </g>
+    
+    <text x="150" y="45" font-family="Inter, sans-serif" font-size="10" fill="white">奖励: +0.85</text>
+    <text x="150" y="60" font-family="Inter, sans-serif" font-size="10" fill="white">动作: 前进</text>
+    <text x="150" y="75" font-family="Inter, sans-serif" font-size="10" fill="white">置信度: 92%</text>
+  </g>
+  
+  <!-- 标题 -->
+  <text x="400" y="520" text-anchor="middle" font-family="Inter, sans-serif" font-size="32" font-weight="bold" fill="white">强化学习无人机导航</text>
+  <text x="400" y="550" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="rgba(255,255,255,0.8)">深度强化学习 + 计算机视觉 + 自主决策</text>
+  
+  <!-- 环境粒子效果 -->
+  <g opacity="0.4">
+    <circle cx="80" cy="150" r="1" fill="white">
+      <animate attributeName="cy" values="150;50;150" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="720" cy="180" r="1.5" fill="white">
+      <animate attributeName="cy" values="180;80;180" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="120" r="0.8" fill="white">
+      <animate attributeName="cy" values="120;40;120" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
